@@ -262,7 +262,8 @@ export const HAZMAT_RULES: Rule[] = [
     const severeResp = f.member.conditions.some(
       (c) => (c.type === 'respiratory-asthma' || c.type === 'respiratory-copd') && c.severity === 'severe',
     );
-    return severeResp || has(f, 'oxygen-dependent') ? fire('HAZ-C1', 'critical', 'Breathing condition or oxygen') : null;
+    // Oxygen use counts whether it was entered as a condition or as a concentrator, as in the fire rule (FIR-C2).
+    return severeResp || usesOxygen(f) ? fire('HAZ-C1', 'critical', 'Breathing condition or oxygen') : null;
   },
   (f, _h, ctx) =>
     ctx.evacuationOrdered && f.needsHelp ? fire('HAZ-C2', 'critical', 'Evacuation ordered; needs help getting out') : null,

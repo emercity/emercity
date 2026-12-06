@@ -321,6 +321,15 @@ const FIXTURES: Fixture[] = [
     expect: [['copd', 'critical'], ['o2', 'critical'], ['gma', 'urgent'], ['heart', 'urgent']],
   },
   {
+    name: '31b. Hazmat: oxygen concentrator with no oxygen condition entered is still Critical (HAZ-C1), as in a fire',
+    snap: household({
+      people: [{ id: 'conc', age: 70 }, { id: 'adult', age: 40 }],
+      devices: [{ id: 'c', member: 'conc', type: 'oxygen-concentrator', lifeSustaining: true, batteryMin: 300 }],
+    }),
+    hazard: 'hazmat',
+    expect: [['conc', 'critical'], ['adult', 'standard']],
+  },
+  {
     name: '32. Hazmat evacuation ordered: wheelchair user Critical (HAZ-C2); mild asthma not Critical',
     snap: household({
       people: [{ id: 'chair', age: 45, conditions: ['mobility-wheelchair'] }, { id: 'asth', age: 20, conditions: [{ type: 'respiratory-asthma', severity: 'mild' }] }],
