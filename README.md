@@ -131,7 +131,7 @@ Emercity uses public data from the National Weather Service, NOAA National Water
 
 ## Credits
 
-Emercity was created by Pranav Venkateswaran, Siddarth Sankar, Akshay Chapuri and Siva Annand, juniors at Thomas Jefferson High School for Science and Technology (TJHSST). It won the 2026 Congressional App Challenge for Virginia's 10th District.
+Emercity was created by Pranav Venkateswaran, Siddarth Sankar, Akshay Chapuri and Siva Anand, juniors at Thomas Jefferson High School for Science and Technology (TJHSST). It won the 2026 Congressional App Challenge for Virginia's 10th District.
 
 Built with React Native, Expo, TypeScript, Firebase, SQLite (SQLCipher), Zustand, MapLibre, Phosphor Icons and Jest.
 
